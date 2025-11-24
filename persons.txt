@@ -1,0 +1,9 @@
+John Doe,25,Male,Central Park NYC
+Jane Smith,30,Female,Downtown LA
+Mike Johnson,45,Male,Chicago Mall
+Sarah Wilson,28,Female,Miami Beach
+David Brown,35,Male,Seattle Airport
+Shivam,22,Male,Hyd
+Aryan Raj ,21,Male,Daltonganj
+Aryan Raj ,21,Male,Daltonganj
+Aryan Raj ,21,Male,Daltonganj

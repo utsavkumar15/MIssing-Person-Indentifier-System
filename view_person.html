@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Person - Missing Person Identifier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Search Missing Person</h1>
+            <p>Enter the name of the person you want to search for</p>
+        </header>
+
+        <div class="form-container">
+            <form id="searchPersonForm">
+                <div class="form-group">
+                    <label for="searchName">Person's Name:</label>
+                    <input type="text" id="searchName" name="searchName" placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Search Person</button>
+                    <a href="index.html" class="btn btn-secondary">Back to Home</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="instruction-box">
+            <h3>Instructions:</h3>
+            <p>1. Enter the name of the person you want to search for</p>
+            <p>2. Click "Search Person" to generate the command</p>
+            <p>3. Copy the generated command and run it in your terminal from the cpp folder:</p>
+            <div class="command-output" id="commandOutput">
+                Command will appear here after entering a name
+            </div>
+            <p>4. Make sure to compile the program first:</p>
+            <code>g++ search.cpp -o search.exe</code>
+        </div>
+
+        <div class="result-info">
+            <h3>What you'll see:</h3>
+            <ul>
+                <li>Search results from both Binary Search Tree and Hash Table</li>
+                <li>Person details (name, age, gender, last seen location)</li>
+                <li>Performance comparison between both data structures</li>
+                <li>Search time in microseconds for performance analysis</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('searchPersonForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const searchName = document.getElementById('searchName').value;
+            const command = `search.exe "${searchName}"`;
+            
+            document.getElementById('commandOutput').innerHTML = `
+                <strong>Run this command:</strong><br>
+                <code>${command}</code>
+            `;
+            
+            alert('Search command prepared! Please run the command shown below in your terminal.');
+        });
+
+        // Update command preview as user types
+        function updateCommandPreview() {
+            const searchName = document.getElementById('searchName').value || '[name]';
+            const command = `search.exe "${searchName}"`;
+            document.getElementById('commandOutput').innerHTML = `<code>${command}</code>`;
+        }
+
+        // Add event listener to update preview
+        document.getElementById('searchName').addEventListener('input', updateCommandPreview);
+    </script>
+</body>
+</html>

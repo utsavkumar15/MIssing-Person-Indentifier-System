@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Person - Missing Person Identifier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>➕ Add Missing Person</h1>
+            <p>Enter details of the missing person</p>
+        </header>
+
+        <div class="form-container">
+            <form id="addPersonForm">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age" min="1" max="120" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender:</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Last Seen Location:</label>
+                    <input type="text" id="location" name="location" required>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Add Person</button>
+                    <a href="index.html" class="btn btn-secondary">Back to Home</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="instruction-box">
+            <h3>Instructions:</h3>
+            <p>1. Fill out the form above with the missing person's details</p>
+            <p>2. Click "Add Person" to generate the command</p>
+            <p>3. Copy the generated command and run it in your terminal from the cpp folder:</p>
+            <div class="command-output" id="commandOutput">
+                Command will appear here after filling the form
+            </div>
+            <p>4. Make sure to compile the program first:</p>
+            <code>g++ insert.cpp -o insert.exe</code>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('addPersonForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const gender = document.getElementById('gender').value;
+            const location = document.getElementById('location').value;
+            
+            const command = `insert.exe "${name}" ${age} "${gender}" "${location}"`;
+            
+            document.getElementById('commandOutput').innerHTML = `
+                <strong>Run this command:</strong><br>
+                <code>${command}</code>
+            `;
+            
+            alert('Person details prepared! Please run the command shown below in your terminal.');
+        });
+
+        // Update command preview as user types
+        function updateCommandPreview() {
+            const name = document.getElementById('name').value || '[name]';
+            const age = document.getElementById('age').value || '[age]';
+            const gender = document.getElementById('gender').value || '[gender]';
+            const location = document.getElementById('location').value || '[location]';
+            
+            const command = `insert.exe "${name}" ${age} "${gender}" "${location}"`;
+            document.getElementById('commandOutput').innerHTML = `<code>${command}</code>`;
+        }
+
+        // Add event listeners to update preview
+        document.getElementById('name').addEventListener('input', updateCommandPreview);
+        document.getElementById('age').addEventListener('input', updateCommandPreview);
+        document.getElementById('gender').addEventListener('change', updateCommandPreview);
+        document.getElementById('location').addEventListener('input', updateCommandPreview);
+    </script>
+</body>
+</html>
